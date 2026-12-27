@@ -12,7 +12,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/momotarou-matsuri_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (boot.txt ends on the New/Continue menu)
 - Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/momotarou-matsuri_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 900 --sheet` (scenes: `tools/debug/scenes.txt`, RE in `docs/re/debug.md`; all scenes: `python -X utf8 tools/debug/warp_all.py [CUE]`; never ask the user to play to a scene)
 - Release:  `python -X utf8 tools/release.py` (phase 9; xdelta against the .bin; patch + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original disc: `rom/Momotarou Matsuri - Ishikawa Rokuemon no Maki (Japan).bin/.cue` (gitignored; one MODE2/2352 track; SHA-1 of the .bin in `rom.sha1`, checked by `tools/check_rom.py`).
